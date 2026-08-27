@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sangita Chowdhury - Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+    body { background-color: #0d1117; color: #fff; line-height: 1.6; }
+    
+    /* Header & Nav */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: #161b22; position: fixed; width: 100%; top: 0; z-index: 1000; }
+    .logo { font-size: 24px; font-weight: bold; color: #a855f7; }
+    .nav-links { display: flex; list-style: none; gap: 20px; }
+    .nav-links a { color: #fff; text-decoration: none; font-size: 16px; }
+    .hamburger { display: none; font-size: 24px; cursor: pointer; color: #fff; }
+
+    /* Mobile Responsive Nav */
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; right: 0; background: #161b22; width: 100%; text-align: center; padding: 20px 0; }
+      .nav-links.active { display: flex; }
+    }
+
+    /* Sections */
+    section { padding: 100px 8% 40px; min-height: 80vh; }
+    .hero { text-align: center; padding-top: 130px; }
+    .btn { display: inline-block; padding: 10px 20px; background: #6366f1; color: #fff; text-decoration: none; border-radius: 8px; margin: 10px 5px; cursor: pointer; border: none; }
+    .card { background: #161b22; padding: 20px; border-radius: 10px; margin-top: 15px; border: 1px solid #30363d; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Sangita.</div>
+    <div class="hamburger" id="hamburger">☰</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <button class="btn" style="background: transparent; border: 1px solid #6366f1;">Welcome to my portfolio</button>
+    <h1 style="font-size: 32px; margin: 15px 0;">Hi, I'm Sangita Chowdhury</h1>
+    <p style="color: #9ca3af;">Website Designer & Generative AI Enthusiast crafting modern, visual, and intelligent web experiences.</p>
+    <div style="margin-top: 20px;">
+      <a href="#projects" class="btn">View My Work</a>
+      <a href="#contact" class="btn" style="background: transparent; border: 1px solid #fff;">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p><strong>College:</strong> Surya Sen Mahavidyalaya</p>
+      <p>I am a passionate website designer interested in modern UI/UX and Generative AI tools.</p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="card">
+      <ul>
+        <li>HTML & CSS</li>
+        <li>Microsoft Office (Word, Excel, PowerPoint)</li>
+        <li>Generative AI & Prompt Engineering</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card">
+      <h3>Personal Portfolio Website</h3>
+      <p>A responsive portfolio website built with HTML, CSS, and deployed on Vercel.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="card">
+      <p><strong>Email:</strong> sangitachowdhury800@gmail.com</p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/sangitachowdhury800-source" style="color: #a855f7;">github.com/sangitachowdhury800-source</a></p>
+    </div>
+  </section>
+
+  <!-- JavaScript for Interactive Buttons & Menu -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
